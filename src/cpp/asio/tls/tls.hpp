@@ -21,10 +21,12 @@ enum class SSL_State
   shutdown
 };
 
+class Acceptor;
+
 class Socket : public SocketBase
 {
 public:
-  static Awaitable<std::expected<Socket, Error>> async_connect(tcp::Socket&& socket, SSL* ssl);
+  static Awaitable<std::expected<Socket, Error>> async_connect(tcp::Socket&& socket, SSL_CTX* ssl_ctx);
 
   ~Socket() noexcept;
 
@@ -40,8 +42,11 @@ private:
   SSL* ssl_;
 
   Executor::Operation read(std::span<std::byte> buffer, std::pair<std::size_t, Error>& value) override final;
+
   Executor::Operation write(std::span<const std::byte> buffer,
                             std::pair<std::size_t, Error>& value) override final;
+
+  friend Acceptor;
 };
 static_assert(std::movable<Socket>);
 static_assert(!std::copyable<Socket>);
@@ -51,6 +56,7 @@ class Acceptor : private tcp::Acceptor
 public:
   Acceptor(const std::filesystem::path& certificat, const std::filesystem::path& key, Executor* executor,
            Reactor* reactor, std::uint32_t addr, std::uint16_t port, std::size_t n);
+  ~Acceptor() noexcept;
 
   Acceptor(Acceptor&&);
   Acceptor& operator=(Acceptor&&);

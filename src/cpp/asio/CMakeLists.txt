@@ -5,6 +5,9 @@ add_library(asio STATIC
 
   tcp/socket.cpp
   tcp/acceptor.cpp
+
+  tls/socket.cpp
+  tls/acceptor.cpp
 )
 
 # target_include_directories(common PUBLIC include)
