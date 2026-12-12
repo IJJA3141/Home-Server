@@ -94,8 +94,8 @@ Socket::Socket(Executor* executor, Reactor* reactor, int fd, sockaddr_in addr)
 {
 }
 
-Socket::Socket(Socket&& other) : SocketBase(std::move(other)), addr_{std::move(other.addr_)} {};
-Socket& Socket::operator=(Socket&& other)
+Socket::Socket(Socket&& other) noexcept : SocketBase(std::move(other)), addr_{std::move(other.addr_)} {};
+Socket& Socket::operator=(Socket&& other) noexcept
 {
   SocketBase::operator=(std::move(other));
   this->addr_ = std::move(other.addr_);

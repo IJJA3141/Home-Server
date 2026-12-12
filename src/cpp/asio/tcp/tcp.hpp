@@ -37,8 +37,8 @@ public:
   // SocketBase manages expected, reactor deregistration and fd closeing
   ~Socket() noexcept = default;
 
-  Socket(Socket&&);
-  Socket& operator=(Socket&&);
+  Socket(Socket&&) noexcept;
+  Socket& operator=(Socket&&) noexcept;
 
 protected:
   Socket(Executor* executor, Reactor* reactor, int fd, sockaddr_in addr);
